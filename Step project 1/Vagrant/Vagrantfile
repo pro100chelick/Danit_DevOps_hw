@@ -76,8 +76,9 @@ Vagrant.configure("2") do |config|
   # Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
   # documentation for more information about their specific syntax and use.
     app.vm.provision "shell", inline: <<-SHELL
+      set -euxo pipefail
       apt-get update
-      apt-get install -y nginx
+      apt-get install -y default-jdk git
     SHELL
     end
 
